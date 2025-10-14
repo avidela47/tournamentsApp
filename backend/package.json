@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "build": "cd ../frontend && npm install && npm run build && cp -r dist ../backend/dist"
+    "build": "cd ../frontend && npm install && npm run build && cp -r dist ../backend/dist",
+    "test": "jest"
   },
   "dependencies": {
     "axios": "^1.12.0",
@@ -20,6 +21,22 @@
     "multer": "^2.0.2"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2"
+    "nodemon": "^3.0.2",
+    "supertest": "^6.3.3",
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "cd ../frontend && npm install && npm run build && cp -r dist ../backend/dist",
+    "test": "jest"
   }
 }

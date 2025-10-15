@@ -7,57 +7,35 @@ import React from "react";
  */
 const TopScorersTable = ({ scorers }) => {
   return (
-    <div className="w-full">
-      <table className="w-full border-collapse border border-gray-300">
-        <thead>
-          <tr className="bg-gray-800 text-white text-center">
-            <th className="p-2 border border-gray-300 w-[40%]">Jugador</th>
-            <th className="p-2 border border-gray-300 w-[40%]">Equipo</th>
-            <th className="p-2 border border-gray-300 w-[20%]">Goles</th>
-          </tr>
-        </thead>
-        <tbody>
-          {scorers.map((s, index) => (
-            <tr
-              key={s.playerId}
-              className={`${index % 2 === 0 ? "bg-white" : "bg-gray-100"} text-center`}
-            >
-              {/* Jugador */}
-              <td className="p-2 border border-gray-300">
-                <div className="flex items-center gap-2 justify-start">
-                  {s.photo && (
-                    <img
-                      src={s.photo}
-                      alt={s.name}
-                      className="w-6 h-6 rounded-full object-cover"
-                    />
-                  )}
-                  <span className="text-black">{s.name}</span>
-                </div>
-              </td>
-
-              {/* Equipo */}
-              <td className="p-2 border border-gray-300">
-                <div className="flex items-center gap-2 justify-start">
-                  {s.teamLogo && (
-                    <img
-                      src={s.teamLogo}
-                      alt={s.teamName}
-                      className="w-6 h-6 object-cover"
-                    />
-                  )}
-                  <span className="text-black">{s.teamName}</span>
-                </div>
-              </td>
-
-              {/* Goles */}
-              <td className="p-2 border border-gray-300 font-bold text-green-600">
-                {s.goals}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 py-4">
+      {scorers.map((s) => (
+        <div key={s.playerId} className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl border-2 border-teal-400 p-4 flex flex-col items-center min-w-[220px] max-w-xs mx-auto">
+          <div className="flex flex-col items-center mb-2">
+            {s.photo && (
+              <img
+                src={s.photo}
+                alt={s.name}
+                className="w-14 h-14 rounded-full object-cover border-2 border-teal-300 drop-shadow mb-2"
+              />
+            )}
+            <span className="text-white font-bold text-lg drop-shadow text-center">{s.name}</span>
+          </div>
+          <div className="flex items-center gap-2 mb-2">
+            {s.teamLogo && (
+              <img
+                src={s.teamLogo}
+                alt={s.teamName}
+                className="w-8 h-8 object-cover border-2 border-teal-300 drop-shadow"
+              />
+            )}
+            <span className="text-teal-300 font-semibold drop-shadow">{s.teamName}</span>
+          </div>
+          <div className="flex items-center gap-2 mt-2">
+            <span className="font-bold text-green-400 text-xl drop-shadow">{s.goals}</span>
+            <span className="text-white font-semibold">Goles</span>
+          </div>
+        </div>
+      ))}
     </div>
   );
 };

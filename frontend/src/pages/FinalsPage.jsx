@@ -99,20 +99,20 @@ const FinalsPage = () => {
       <img
         src={team?.logo || "/default-logo.png"}
         alt={team?.name || "Equipo"}
-        className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border object-cover mb-1"
+        className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-teal-300 object-cover mb-1 drop-shadow"
       />
-      <span className="text-xs sm:text-sm font-semibold text-center text-black">
+      <span className="text-xs sm:text-sm font-semibold text-center text-white drop-shadow">
         {team?.name || "EQUIPO"}
       </span>
       {editable ? (
         <input
           type="number"
-          className="mt-1 border rounded w-12 text-center text-sm text-black"
+          className="mt-1 border border-teal-400 rounded w-12 text-center text-sm text-black bg-white"
           value={goals}
           onChange={(e) => onChange(Number(e.target.value))}
         />
       ) : (
-        <span className="font-bold text-black">{goals}</span>
+        <span className="font-bold text-teal-300 drop-shadow">{goals}</span>
       )}
     </div>
   );
@@ -131,7 +131,7 @@ const FinalsPage = () => {
             : "bracket-connector-left"
         }`}
       >
-        <div className="bg-white shadow rounded-lg p-2 sm:p-3 flex flex-col items-center min-w-[160px]">
+  <div className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl p-2 sm:p-3 flex flex-col items-center min-w-[160px] border border-teal-400">
           <div className="flex items-center justify-between w-full">
             <TeamCell
               team={match.home}
@@ -163,21 +163,21 @@ const FinalsPage = () => {
   const champion = bracket?.final?.[0]?.winner;
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-6">
+  <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
       <h2 className="text-2xl font-bold text-center mb-6 text-white">
         🏆 RONDA FINAL
       </h2>
 
       {/* selector de torneo */}
-      <div className="bg-white shadow-md rounded-lg p-4 mb-6">
+      <div className="bg-violet-900/80 rounded-xl shadow-2xl p-4 mb-6 border border-violet-700 w-full max-w-3xl mx-auto">
         <select
           value={selectedTournament}
           onChange={handleTournamentChange}
-          className="border p-2 rounded w-full text-black"
+          className="border border-teal-400 bg-violet-950/60 p-2 rounded w-full text-white"
         >
-          <option value="">-- SELECCIONA UN TORNEO --</option>
+          <option value="" className="text-violet-300">-- SELECCIONA UN TORNEO --</option>
           {tournaments.map((t) => (
-            <option key={t._id} value={t._id}>
+            <option key={t._id} value={t._id} className="text-black">
               {t.name}
             </option>
           ))}
@@ -186,7 +186,7 @@ const FinalsPage = () => {
         {isAdmin && selectedTournament && !bracket && standings.length >= 8 && (
           <button
             onClick={initBracket}
-            className="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+            className="mt-4 bg-gradient-to-r from-teal-400 to-blue-500 text-white px-4 py-2 rounded-full font-semibold shadow-md hover:from-teal-500 hover:to-blue-600 transition drop-shadow"
           >
             INICIAR BRACKET CON TOP 8
           </button>
@@ -243,20 +243,20 @@ const FinalsPage = () => {
   )}
 
   {champion && (
-    <div className="mt-6 bg-white shadow-lg rounded-lg p-4 flex flex-col items-center w-60 relative">
+    <div className="mt-6 bg-gradient-to-br from-yellow-400 via-yellow-300 to-yellow-600 shadow-2xl rounded-xl p-4 flex flex-col items-center w-60 relative border-2 border-yellow-400">
       <img
         src={champion.logo || "/default-logo.png"}
         alt={champion.name}
-        className="w-20 h-20 rounded-full border object-cover mb-3"
+        className="w-20 h-20 rounded-full border-2 border-yellow-400 object-cover mb-3 drop-shadow"
       />
-      <h4 className="font-bold text-lg text-yellow-600 text-center">
+      <h4 className="font-bold text-lg text-yellow-700 text-center drop-shadow">
         🏆 CAMPEÓN
       </h4>
-      <p className="text-black font-semibold">{champion.name}</p>
+      <p className="text-white font-semibold drop-shadow">{champion.name}</p>
       <img
         src="/trophy.png"
         alt="Trofeo"
-        className="w-16 h-16 mt-3"
+        className="w-16 h-16 mt-3 drop-shadow"
         onError={(e) => (e.target.style.display = "none")}
       />
 

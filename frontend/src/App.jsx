@@ -40,7 +40,7 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <Navbar />
+  {/* <Navbar /> */}
         <ErrorBoundary>
           <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
             <div className="pt-16">

@@ -38,14 +38,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("auth");
   };
 
-  // ✅ Borrar sesión al cerrar pestaña
-  useEffect(() => {
-    const handleUnload = () => {
-      localStorage.removeItem("auth");
-    };
-    window.addEventListener("beforeunload", handleUnload);
-    return () => window.removeEventListener("beforeunload", handleUnload);
-  }, []);
 
   return (
     <AuthContext.Provider value={{ auth, login, logout }}>

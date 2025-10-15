@@ -69,18 +69,18 @@ const StandingsPage = () => {
     .sort((a, b) => b.redCards - a.redCards);
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-6 text-black">
+    <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
       {/* Seleccionar torneo */}
-      <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-        <h2 className="text-xl font-bold text-center mb-4">Seleccionar Torneo</h2>
+      <div className="bg-violet-900/80 rounded-xl shadow-2xl p-6 mb-8 border border-violet-700 w-full max-w-3xl mx-auto">
+        <h2 className="text-xl font-bold text-center mb-4 text-teal-300 drop-shadow">Seleccionar Torneo</h2>
         <select
           value={selectedTournament}
           onChange={handleTournamentChange}
-          className="border p-2 rounded w-full text-black"
+          className="border border-teal-400 bg-violet-950/60 p-2 rounded w-full text-white"
         >
-          <option value="">-- Selecciona un torneo --</option>
+          <option value="" className="text-violet-300">-- Selecciona un torneo --</option>
           {tournaments.map((t) => (
-            <option key={t._id} value={t._id}>
+            <option key={t._id} value={t._id} className="text-black">
               {t.name}
             </option>
           ))}
@@ -89,13 +89,13 @@ const StandingsPage = () => {
 
       {/* 📊 Tabla de posiciones */}
       {standings.length > 0 && (
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6">
+        <div className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl p-6 mb-8 border border-teal-400 w-full max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6 text-white drop-shadow">
             📊 Tabla de Posiciones
           </h2>
-          <table className="w-full border-collapse border text-black">
+          <table className="w-full border-collapse border text-white">
             <thead>
-              <tr className="bg-gray-200 text-black text-center">
+              <tr className="bg-violet-900 text-teal-300 text-center">
                 <th className="p-2">Equipo</th>
                 <th className="p-2">PJ</th>
                 <th className="p-2">G</th>
@@ -113,19 +113,19 @@ const StandingsPage = () => {
                   key={team._id}
                   className={`text-center ${
                     i === 0
-                      ? "bg-green-100"
+                      ? "bg-teal-900/40"
                       : i >= standings.length - 2
-                      ? "bg-red-100"
-                      : ""
+                      ? "bg-red-900/40"
+                      : "bg-violet-950/40"
                   }`}
                 >
                   <td className="flex items-center gap-2 p-2">
                     <img
                       src={team.logo || "/default-logo.png"}
                       alt={team.team}
-                      className="w-8 h-8 rounded-full object-cover"
+                      className="w-8 h-8 rounded-full object-cover border-2 border-teal-300 drop-shadow"
                     />
-                    <span>{team.team}</span>
+                    <span className="text-white font-semibold drop-shadow">{team.team}</span>
                   </td>
                   <td className="p-2">{team.played}</td>
                   <td className="p-2">{team.wins}</td>
@@ -134,7 +134,7 @@ const StandingsPage = () => {
                   <td className="p-2">{team.goalsFor}</td>
                   <td className="p-2">{team.goalsAgainst}</td>
                   <td className="p-2">{team.goalDiff}</td>
-                  <td className="p-2 font-bold">{team.points}</td>
+                  <td className="p-2 font-bold text-teal-300 drop-shadow">{team.points}</td>
                 </tr>
               ))}
             </tbody>

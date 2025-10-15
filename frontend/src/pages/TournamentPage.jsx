@@ -91,13 +91,13 @@ const TournamentPage = () => {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-6 text-black">
+    <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
       {/* =======================
           📌 FORMULARIO TORNEO
       ======================= */}
       {isAdmin && (
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-          <h2 className="text-xl font-bold text-center mb-4">
+        <div className="bg-violet-900/80 rounded-xl shadow-2xl p-6 mb-8 border border-violet-700 w-full max-w-3xl mx-auto">
+          <h2 className="text-xl font-bold text-center mb-4 text-teal-300 drop-shadow">
             ➕ {editingId ? "Editar Torneo" : "Crear Torneo"}
           </h2>
           <form
@@ -109,7 +109,7 @@ const TournamentPage = () => {
               placeholder="Nombre del Torneo"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
               required
             />
             <input
@@ -117,14 +117,14 @@ const TournamentPage = () => {
               placeholder="URL del Logo"
               value={form.logo}
               onChange={(e) => setForm({ ...form, logo: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
             />
             <input
               type="number"
               placeholder="Cantidad de Fechas"
               value={form.totalRounds}
               onChange={(e) => setForm({ ...form, totalRounds: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
               required
             />
             <input
@@ -132,12 +132,12 @@ const TournamentPage = () => {
               placeholder="Cantidad de Equipos"
               value={form.totalTeams}
               onChange={(e) => setForm({ ...form, totalTeams: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
               required
             />
             <button
               type="submit"
-              className="col-span-1 md:col-span-2 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+              className="col-span-1 md:col-span-2 bg-gradient-to-r from-teal-400 to-blue-500 text-white py-2 rounded-full font-semibold shadow-md hover:from-teal-500 hover:to-blue-600 transition drop-shadow"
             >
               {editingId ? "Actualizar" : "Guardar"}
             </button>
@@ -148,38 +148,38 @@ const TournamentPage = () => {
       {/* =======================
           📌 LISTADO TORNEOS
       ======================= */}
-      <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6">
+      <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6 text-white drop-shadow">
         🏆 Lista de Torneos
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {tournaments.map((tournament) => (
           <div
             key={tournament._id}
-            className="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center"
+            className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl p-6 flex flex-col items-center text-center border border-teal-400 hover:scale-105 transition-transform duration-200"
           >
             <img
               src={tournament.logo || "/default-logo.png"}
               alt={tournament.name}
-              className="w-20 h-20 object-cover mb-4"
+              className="w-20 h-20 object-cover mb-4 border-4 border-teal-300 drop-shadow"
             />
-            <h3 className="text-lg font-bold">{tournament.name}</h3>
-            <p className="text-sm text-gray-600">
+            <h3 className="text-lg font-bold text-white drop-shadow mb-1">{tournament.name}</h3>
+            <p className="text-sm text-teal-200">
               Fechas: {tournament.totalRounds}
             </p>
-            <p className="text-sm text-gray-600 mb-4">
+            <p className="text-sm text-violet-200 mb-4">
               Equipos: {tournament.totalTeams}
             </p>
             {isAdmin && (
               <div className="flex gap-2">
                 <button
                   onClick={() => handleEdit(tournament)}
-                  className="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded-lg font-bold"
+                  className="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded-lg font-bold drop-shadow"
                 >
                   Editar
                 </button>
                 <button
                   onClick={() => handleDelete(tournament._id)}
-                  className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-bold"
+                  className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-bold drop-shadow"
                 >
                   Eliminar
                 </button>

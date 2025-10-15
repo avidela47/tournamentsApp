@@ -141,11 +141,11 @@ const PlayerPage = () => {
   }));
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-6 text-black">
+    <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
       {/* 📌 Formulario: solo admin */}
       {isAdmin && (
-        <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
-          <h2 className="text-xl font-bold text-center mb-4">
+        <div className="bg-violet-900/80 rounded-xl shadow-2xl p-6 mb-8 border border-violet-700 w-full max-w-3xl mx-auto">
+          <h2 className="text-xl font-bold text-center mb-4 text-teal-300 drop-shadow">
             ➕ {editingId ? "Editar Jugador" : "Crear Jugador"}
           </h2>
           <form
@@ -157,7 +157,7 @@ const PlayerPage = () => {
               placeholder="Nombre del Jugador"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
               required
             />
             <input
@@ -165,24 +165,24 @@ const PlayerPage = () => {
               placeholder="Posición"
               value={form.position}
               onChange={(e) => setForm({ ...form, position: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
             />
             <input
               type="text"
               placeholder="URL Foto"
               value={form.photo}
               onChange={(e) => setForm({ ...form, photo: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
             />
             <select
               value={form.tournament}
               onChange={(e) => setForm({ ...form, tournament: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white"
               required
             >
-              <option value="">Seleccionar Torneo</option>
+              <option value="" className="text-violet-300">Seleccionar Torneo</option>
               {tournaments.map((t) => (
-                <option key={t._id} value={t._id}>
+                <option key={t._id} value={t._id} className="text-black">
                   {t.name}
                 </option>
               ))}
@@ -190,21 +190,21 @@ const PlayerPage = () => {
             <select
               value={form.team}
               onChange={(e) => setForm({ ...form, team: e.target.value })}
-              className="border p-2 rounded text-black"
+              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white"
               required
             >
-              <option value="">Seleccionar Equipo</option>
+              <option value="" className="text-violet-300">Seleccionar Equipo</option>
               {teams
                 .filter((team) => String(team.tournament?._id) === form.tournament)
                 .map((t) => (
-                  <option key={t._id} value={t._id}>
+                  <option key={t._id} value={t._id} className="text-black">
                     {t.name}
                   </option>
                 ))}
             </select>
             <button
               type="submit"
-              className="col-span-1 md:col-span-2 lg:col-span-3 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+              className="col-span-1 md:col-span-2 lg:col-span-3 bg-gradient-to-r from-teal-400 to-blue-500 text-white py-2 rounded-full font-semibold shadow-md hover:from-teal-500 hover:to-blue-600 transition drop-shadow"
             >
               {editingId ? "Actualizar" : "Guardar"}
             </button>
@@ -213,7 +213,7 @@ const PlayerPage = () => {
       )}
 
       {/* 📌 Lista agrupada */}
-      <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6">
+      <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6 text-white drop-shadow">
         🧑‍🤝‍🧑 Lista de Jugadores
       </h2>
       {groupedByTournament.map((tournament) => (
@@ -223,9 +223,9 @@ const PlayerPage = () => {
             <img
               src={tournament.logo || "/default-logo.png"}
               alt={tournament.name}
-              className="w-20 h-20 rounded-full object-cover border mb-2"
+              className="w-20 h-20 rounded-full object-cover border-4 border-teal-400 mb-2 drop-shadow-lg"
             />
-            <h3 className="text-2xl font-bold">{tournament.name}</h3>
+            <h3 className="text-2xl font-bold text-teal-300 drop-shadow">{tournament.name}</h3>
           </div>
 
           {/* Equipos */}
@@ -235,34 +235,34 @@ const PlayerPage = () => {
                 <img
                   src={team.logo || "/default-logo.png"}
                   alt={team.name}
-                  className="w-8 h-8 rounded-full border"
+                  className="w-8 h-8 rounded-full border-2 border-teal-300 drop-shadow"
                 />
-                <h4 className="text-lg font-bold">{team.name}</h4>
+                <h4 className="text-lg font-bold text-white drop-shadow">{team.name}</h4>
               </div>
 
               {/* Jugadores */}
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                 {team.players.length === 0 ? (
-                  <p className="text-gray-500 col-span-full text-center">
+                  <p className="text-violet-300 col-span-full text-center">
                     No hay jugadores en este equipo.
                   </p>
                 ) : (
                   team.players.map((player) => (
                     <div
                       key={player._id}
-                      className="bg-white rounded-lg shadow p-3 flex flex-col items-center text-center"
+                      className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl p-3 flex flex-col items-center text-center border border-teal-400 hover:scale-105 transition-transform duration-200"
                     >
                       <img
                         src={player.photo || "/default-player.png"}
                         alt={player.name}
-                        className="w-14 h-14 rounded-full object-cover border mb-2"
+                        className="w-14 h-14 rounded-full object-cover border-4 border-teal-300 mb-2 drop-shadow"
                       />
-                      <h4 className="text-base font-bold">{player.name}</h4>
-                      <p className="text-xs text-gray-600">{player.position}</p>
-                      <p className="text-xs mt-1">
+                      <h4 className="text-base font-bold text-white drop-shadow mb-1">{player.name}</h4>
+                      <p className="text-xs text-teal-200">{player.position}</p>
+                      <p className="text-xs mt-1 text-violet-200">
                         Equipo: {player.team?.name}
                       </p>
-                      <p className="text-xs">
+                      <p className="text-xs text-violet-200">
                         Torneo: {player.team?.tournament?.name}
                       </p>
 
@@ -270,7 +270,7 @@ const PlayerPage = () => {
                       {isAdmin && (
                         <div className="mt-2 w-full">
                           <div className="flex justify-between text-xs mb-1">
-                            <label>⚽</label>
+                            <label className="text-teal-300">⚽</label>
                             <input
                               type="number"
                               defaultValue={player.goals}
@@ -283,11 +283,11 @@ const PlayerPage = () => {
                                   },
                                 }))
                               }
-                              className="w-12 border rounded p-1 text-black text-xs"
+                              className="w-12 border border-teal-400 rounded p-1 text-black text-xs bg-white"
                             />
                           </div>
                           <div className="flex justify-between text-xs mb-1">
-                            <label className="text-yellow-600">🟨</label>
+                            <label className="text-yellow-300">🟨</label>
                             <input
                               type="number"
                               defaultValue={player.yellowCards}
@@ -300,11 +300,11 @@ const PlayerPage = () => {
                                   },
                                 }))
                               }
-                              className="w-12 border rounded p-1 text-black text-xs"
+                              className="w-12 border border-yellow-300 rounded p-1 text-black text-xs bg-white"
                             />
                           </div>
                           <div className="flex justify-between text-xs mb-1">
-                            <label className="text-red-600">🟥</label>
+                            <label className="text-red-400">🟥</label>
                             <input
                               type="number"
                               defaultValue={player.redCards}
@@ -317,12 +317,12 @@ const PlayerPage = () => {
                                   },
                                 }))
                               }
-                              className="w-12 border rounded p-1 text-black text-xs"
+                              className="w-12 border border-red-400 rounded p-1 text-black text-xs bg-white"
                             />
                           </div>
                           <button
                             onClick={() => handleUpdateStats(player._id)}
-                            className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs w-full"
+                            className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded text-xs w-full drop-shadow"
                           >
                             Guardar Stats
                           </button>
@@ -334,13 +334,13 @@ const PlayerPage = () => {
                         <div className="flex gap-1 mt-2">
                           <button
                             onClick={() => handleEdit(player)}
-                            className="bg-yellow-400 hover:bg-yellow-500 text-black px-2 py-1 rounded text-xs"
+                            className="bg-yellow-400 hover:bg-yellow-500 text-black px-2 py-1 rounded text-xs drop-shadow"
                           >
                             Editar
                           </button>
                           <button
                             onClick={() => handleDelete(player._id)}
-                            className="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs"
+                            className="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs drop-shadow"
                           >
                             Eliminar
                           </button>

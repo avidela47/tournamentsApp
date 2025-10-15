@@ -27,6 +27,19 @@ API.interceptors.request.use(
 );
 
 // ============================
+// Interceptor para logout automático si el token expira
+// ============================
+API.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      if (window.__logout) window.__logout();
+    }
+    return Promise.reject(error);
+  }
+);
+
+// ============================
 // Auth
 // ============================
 export const registerUser = (data) => API.post("/auth/register", data);

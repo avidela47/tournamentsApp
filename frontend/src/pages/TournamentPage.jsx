@@ -91,25 +91,25 @@ const TournamentPage = () => {
   };
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
+  <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0 font-[Inter]" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
       {/* =======================
           📌 FORMULARIO TORNEO
       ======================= */}
       {isAdmin && (
-        <div className="bg-violet-900/80 rounded-xl shadow-2xl p-6 mb-8 border border-violet-700 w-full max-w-3xl mx-auto">
-          <h2 className="text-xl font-bold text-center mb-4 text-teal-300 drop-shadow">
+        <div className="rounded-3xl shadow-2xl p-8 mb-8 border border-white/20 bg-white/60 dark:bg-white/10 backdrop-blur-xl w-full max-w-3xl mx-auto">
+          <h2 className="text-2xl font-extrabold text-center mb-4 bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg font-[Inter]">
             ➕ {editingId ? "Editar Torneo" : "Crear Torneo"}
           </h2>
           <form
             onSubmit={handleSubmit}
-            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 font-[Inter]"
           >
             <input
               type="text"
               placeholder="Nombre del Torneo"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white placeholder:text-indigo-300 dark:placeholder:text-fuchsia-300 font-semibold"
               required
             />
             <input
@@ -117,14 +117,14 @@ const TournamentPage = () => {
               placeholder="URL del Logo"
               value={form.logo}
               onChange={(e) => setForm({ ...form, logo: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white placeholder:text-indigo-300 dark:placeholder:text-fuchsia-300 font-semibold"
             />
             <input
               type="number"
               placeholder="Cantidad de Fechas"
               value={form.totalRounds}
               onChange={(e) => setForm({ ...form, totalRounds: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white placeholder:text-indigo-300 dark:placeholder:text-fuchsia-300 font-semibold"
               required
             />
             <input
@@ -132,12 +132,12 @@ const TournamentPage = () => {
               placeholder="Cantidad de Equipos"
               value={form.totalTeams}
               onChange={(e) => setForm({ ...form, totalTeams: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white placeholder:text-violet-300"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white placeholder:text-indigo-300 dark:placeholder:text-fuchsia-300 font-semibold"
               required
             />
             <button
               type="submit"
-              className="col-span-1 md:col-span-2 bg-gradient-to-r from-teal-400 to-blue-500 text-white py-2 rounded-full font-semibold shadow-md hover:from-teal-500 hover:to-blue-600 transition drop-shadow"
+              className="col-span-1 md:col-span-2 bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white py-3 rounded-full font-bold shadow-lg hover:from-indigo-700 hover:to-fuchsia-700 transition text-lg drop-shadow-lg font-[Inter]"
             >
               {editingId ? "Actualizar" : "Guardar"}
             </button>
@@ -148,38 +148,38 @@ const TournamentPage = () => {
       {/* =======================
           📌 LISTADO TORNEOS
       ======================= */}
-      <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6 text-white drop-shadow">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-6 bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg font-[Inter]">
         🏆 Lista de Torneos
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {tournaments.map((tournament) => (
           <div
             key={tournament._id}
-            className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl p-6 flex flex-col items-center text-center border border-teal-400 hover:scale-105 transition-transform duration-200"
+            className="rounded-3xl shadow-2xl border border-white/20 bg-white/60 dark:bg-white/10 backdrop-blur-xl p-6 flex flex-col items-center text-center hover:scale-105 transition-transform duration-200 font-[Inter]"
           >
             <img
               src={tournament.logo || "/default-logo.png"}
               alt={tournament.name}
-              className="w-20 h-20 object-cover mb-4 border-4 border-teal-300 drop-shadow"
+              className="w-20 h-20 object-cover mb-4 border-4 border-indigo-400 dark:border-fuchsia-400 drop-shadow"
             />
-            <h3 className="text-lg font-bold text-white drop-shadow mb-1">{tournament.name}</h3>
-            <p className="text-sm text-teal-200">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white drop-shadow mb-1 font-[Inter]">{tournament.name}</h3>
+            <p className="text-sm text-indigo-400 dark:text-fuchsia-400 font-semibold">
               Fechas: {tournament.totalRounds}
             </p>
-            <p className="text-sm text-violet-200 mb-4">
+            <p className="text-sm text-slate-700 dark:text-slate-300 mb-4 font-semibold">
               Equipos: {tournament.totalTeams}
             </p>
             {isAdmin && (
               <div className="flex gap-2">
                 <button
                   onClick={() => handleEdit(tournament)}
-                  className="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded-lg font-bold drop-shadow"
+                  className="bg-yellow-400 hover:bg-yellow-500 text-black px-3 py-1 rounded-lg font-bold drop-shadow font-[Inter]"
                 >
                   Editar
                 </button>
                 <button
                   onClick={() => handleDelete(tournament._id)}
-                  className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-bold drop-shadow"
+                  className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg font-bold drop-shadow font-[Inter]"
                 >
                   Eliminar
                 </button>

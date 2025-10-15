@@ -36,83 +36,87 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+
+import { ThemeProvider } from "./components/ThemeProvider.jsx";
+
 function App() {
   return (
-    <Router>
-      <AuthProvider>
-  {/* <Navbar /> */}
-        <ErrorBoundary>
-          <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
-            <div className="pt-16">
-              <Routes>
-                {/* Páginas públicas */}
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
+    <ThemeProvider>
+      <Router>
+        <AuthProvider>
+          <ErrorBoundary>
+            <Suspense fallback={<div className="p-8 text-center">Cargando...</div>}>
+              <div className="pt-0">
+                <Routes>
+                  {/* Páginas públicas */}
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
 
-                {/* Páginas protegidas */}
-                <Route
-                  path="/home"
-                  element={
-                    <Protected>
-                      <HomePage />
-                    </Protected>
-                  }
-                />
-                <Route
-                  path="/teams"
-                  element={
-                    <Protected>
-                      <TeamPage />
-                    </Protected>
-                  }
-                />
-                <Route
-                  path="/players"
-                  element={
-                    <Protected>
-                      <PlayerPage />
-                    </Protected>
-                  }
-                />
-                <Route
-                  path="/matches"
-                  element={
-                    <Protected>
-                      <MatchPage />
-                    </Protected>
-                  }
-                />
-                <Route
-                  path="/tournaments"
-                  element={
-                    <Protected>
-                      <TournamentPage />
-                    </Protected>
-                  }
-                />
-                <Route
-                  path="/standings"
-                  element={
-                    <Protected>
-                      <StandingsPage />
-                    </Protected>
-                  }
-                />
-                <Route
-                  path="/finals"
-                  element={
-                    <Protected>
-                      <FinalsPage />
-                    </Protected>
-                  }
-                />
-              </Routes>
-            </div>
-          </Suspense>
-        </ErrorBoundary>
-      </AuthProvider>
-    </Router>
+                  {/* Páginas protegidas */}
+                  <Route
+                    path="/home"
+                    element={
+                      <Protected>
+                        <HomePage />
+                      </Protected>
+                    }
+                  />
+                  <Route
+                    path="/teams"
+                    element={
+                      <Protected>
+                        <TeamPage />
+                      </Protected>
+                    }
+                  />
+                  <Route
+                    path="/players"
+                    element={
+                      <Protected>
+                        <PlayerPage />
+                      </Protected>
+                    }
+                  />
+                  <Route
+                    path="/matches"
+                    element={
+                      <Protected>
+                        <MatchPage />
+                      </Protected>
+                    }
+                  />
+                  <Route
+                    path="/tournaments"
+                    element={
+                      <Protected>
+                        <TournamentPage />
+                      </Protected>
+                    }
+                  />
+                  <Route
+                    path="/standings"
+                    element={
+                      <Protected>
+                        <StandingsPage />
+                      </Protected>
+                    }
+                  />
+                  <Route
+                    path="/finals"
+                    element={
+                      <Protected>
+                        <FinalsPage />
+                      </Protected>
+                    }
+                  />
+                </Routes>
+              </div>
+            </Suspense>
+          </ErrorBoundary>
+        </AuthProvider>
+      </Router>
+    </ThemeProvider>
   );
 }
 

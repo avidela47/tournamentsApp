@@ -1,4 +1,6 @@
+
 import React from "react";
+import { motion } from "framer-motion";
 
 /**
  * cards: [
@@ -15,34 +17,35 @@ const CardsTable = ({ cards, type }) => {
       >
         {type === "yellow" ? "Tarjetas Amarillas" : "Tarjetas Rojas"}
       </h2>
-      <div className={`w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 py-4`}>
+      <div className={`w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 py-6`}>
         {cards.map((c) => (
-          <div key={c.playerId} className={`rounded-xl shadow-2xl border-2 p-4 flex flex-col items-center min-w-[220px] max-w-xs mx-auto ${type === "yellow" ? "bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-600 border-yellow-400" : "bg-gradient-to-br from-red-400 via-red-600 to-red-800 border-red-400"}`}>
-            <div className="flex flex-col items-center mb-2">
-              {c.photo && (
-                <img
-                  src={c.photo}
-                  alt={c.name}
-                  className={`w-14 h-14 rounded-full object-cover border-2 ${type === "yellow" ? "border-yellow-400" : "border-red-400"} drop-shadow mb-2`}
-                />
-              )}
-              <span className="text-white font-bold text-lg drop-shadow text-center">{c.name}</span>
-            </div>
-            <div className="flex items-center gap-2 mb-2">
+          <motion.div
+            key={c.playerId}
+            whileHover={{ y: -2, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="rounded-3xl shadow-2xl border border-white/20 bg-white/60 dark:bg-white/10 backdrop-blur-xl p-6 flex flex-col items-center text-center w-72 mx-auto transition-all duration-200"
+          >
+            <img
+              src={c.photo || '/default-logo.png'}
+              alt={c.name}
+              className="w-24 h-24 rounded-full object-cover border-4 border-indigo-400 dark:border-fuchsia-400 mb-3 drop-shadow"
+            />
+            <h4 className="text-2xl font-bold text-slate-900 dark:text-white drop-shadow mb-1">{c.name}</h4>
+            <div className="flex items-center gap-2 mb-2 justify-center">
               {c.teamLogo && (
                 <img
                   src={c.teamLogo}
                   alt={c.teamName}
-                  className={`w-8 h-8 object-cover border-2 ${type === "yellow" ? "border-yellow-400" : "border-red-400"} drop-shadow`}
+                  className="w-12 h-12 object-cover border-2 border-indigo-400 dark:border-fuchsia-400 drop-shadow"
                 />
               )}
-              <span className={`font-semibold drop-shadow ${type === "yellow" ? "text-yellow-300" : "text-red-300"}`}>{c.teamName}</span>
+              <span className="font-semibold drop-shadow text-indigo-600 dark:text-fuchsia-400 text-xl">{c.teamName}</span>
             </div>
-            <div className="flex items-center gap-2 mt-2">
-              <span className={`font-bold text-xl drop-shadow ${type === "yellow" ? "text-yellow-400" : "text-red-400"}`}>{c.count}</span>
-              <span className="text-white font-semibold">{type === "yellow" ? "Amarillas" : "Rojas"}</span>
+            <div className="flex items-center gap-2 mt-2 justify-center">
+              <span className="font-bold text-2xl drop-shadow text-green-400">{c.count}</span>
+              <span className="text-slate-900 dark:text-white font-semibold text-xl">{type === "yellow" ? "Amarillas" : "Rojas"}</span>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

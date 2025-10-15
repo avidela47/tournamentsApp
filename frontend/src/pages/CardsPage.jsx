@@ -44,8 +44,8 @@ const CardsPage = () => {
   };
 
   return (
-    <div className="p-6 flex flex-col items-center">
-      <h1 className="text-2xl font-bold mb-6 text-black">
+    <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
+      <h1 className="text-2xl font-bold mb-6 text-white drop-shadow">
         Tarjetas del Torneo
       </h1>
 
@@ -68,18 +68,16 @@ const CardsPage = () => {
       {/* Tablas */}
       {selectedTournament && (
         <div className="mt-6 w-full max-w-3xl">
-          <Card>
-            {cards.yellow.length === 0 && cards.red.length === 0 ? (
-              <p className="text-center text-gray-600">
-                No hay datos de tarjetas para este torneo.
-              </p>
-            ) : (
-              <>
-                <CardsTable cards={cards.yellow} type="yellow" />
-                <CardsTable cards={cards.red} type="red" />
-              </>
-            )}
-          </Card>
+          {cards.yellow.length === 0 && cards.red.length === 0 ? (
+            <p className="text-center text-violet-300">
+              No hay datos de tarjetas para este torneo.
+            </p>
+          ) : (
+            <>
+              <CardsTable cards={cards.yellow} type="yellow" />
+              <CardsTable cards={cards.red} type="red" />
+            </>
+          )}
         </div>
       )}
     </div>

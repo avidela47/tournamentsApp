@@ -122,26 +122,26 @@ const MatchPage = () => {
   }));
 
   return (
-    <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
+  <div className="fixed inset-0 w-full h-full overflow-y-auto flex flex-col items-center justify-start px-2 py-6 m-0 font-[Inter]" style={{background: 'radial-gradient(circle at 50% 40%, #2a1847 60%, #1a0f29 100%)', minHeight: '100vh', maxHeight: '100vh'}}>
       {/* 📌 Formulario: solo admin */}
       {isAdmin && (
-        <div className="bg-violet-900/80 rounded-xl shadow-2xl p-6 mb-8 border border-violet-700 w-full max-w-3xl mx-auto">
-          <h2 className="text-xl font-bold text-center mb-4 text-teal-300 drop-shadow">
+        <div className="rounded-3xl shadow-2xl p-8 mb-8 border border-white/20 bg-white/60 dark:bg-white/10 backdrop-blur-xl w-full max-w-3xl mx-auto">
+          <h2 className="text-2xl font-extrabold text-center mb-4 bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg font-[Inter]">
             ➕ {editingId ? "Editar Partido" : "Crear Partido"}
           </h2>
           <form
             onSubmit={handleSubmit}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-center"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-center font-[Inter]"
           >
             <select
               value={form.tournament}
               onChange={(e) => setForm({ ...form, tournament: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-full"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-full"
               required
             >
-              <option value="" className="text-violet-300">-- Seleccionar Torneo --</option>
+              <option value="" className="text-indigo-300 dark:text-fuchsia-300">-- Seleccionar Torneo --</option>
               {tournaments.map((t) => (
-                <option key={t._id} value={t._id} className="text-black">
+                <option key={t._id} value={t._id} className="text-black dark:text-white">
                   {t.name}
                 </option>
               ))}
@@ -151,7 +151,7 @@ const MatchPage = () => {
               type="date"
               value={form.date}
               onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-full"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-full"
             />
 
             <input
@@ -159,7 +159,7 @@ const MatchPage = () => {
               placeholder="Fecha (1,2,3..)"
               value={form.jornada}
               onChange={(e) => setForm({ ...form, jornada: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-full"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-full"
               min="1"
             />
 
@@ -167,14 +167,14 @@ const MatchPage = () => {
               <select
                 value={form.homeTeam}
                 onChange={(e) => setForm({ ...form, homeTeam: e.target.value })}
-                className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-2/3"
+                className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-2/3"
                 required
               >
-                <option value="" className="text-violet-300">-- Equipo Local --</option>
+                <option value="" className="text-indigo-300 dark:text-fuchsia-300">-- Equipo Local --</option>
                 {teams
                   .filter((team) => String(team.tournament?._id) === form.tournament)
                   .map((t) => (
-                    <option key={t._id} value={t._id} className="text-black">
+                    <option key={t._id} value={t._id} className="text-black dark:text-white">
                       {t.name}
                     </option>
                   ))}
@@ -184,7 +184,7 @@ const MatchPage = () => {
                 placeholder="Goles Local"
                 value={form.homeGoals}
                 onChange={(e) => setForm({ ...form, homeGoals: e.target.value })}
-                className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-1/3"
+                className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-1/3"
               />
             </div>
 
@@ -192,14 +192,14 @@ const MatchPage = () => {
               <select
                 value={form.awayTeam}
                 onChange={(e) => setForm({ ...form, awayTeam: e.target.value })}
-                className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-2/3"
+                className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-2/3"
                 required
               >
-                <option value="" className="text-violet-300">-- Equipo Visitante --</option>
+                <option value="" className="text-indigo-300 dark:text-fuchsia-300">-- Equipo Visitante --</option>
                 {teams
                   .filter((team) => String(team.tournament?._id) === form.tournament)
                   .map((t) => (
-                    <option key={t._id} value={t._id} className="text-black">
+                    <option key={t._id} value={t._id} className="text-black dark:text-white">
                       {t.name}
                     </option>
                   ))}
@@ -209,7 +209,7 @@ const MatchPage = () => {
                 placeholder="Goles Visitante"
                 value={form.awayGoals}
                 onChange={(e) => setForm({ ...form, awayGoals: e.target.value })}
-                className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-1/3"
+                className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-1/3"
               />
             </div>
 
@@ -218,12 +218,12 @@ const MatchPage = () => {
               placeholder="Árbitro"
               value={form.referee}
               onChange={(e) => setForm({ ...form, referee: e.target.value })}
-              className="border border-teal-400 bg-violet-950/60 p-2 rounded text-white w-full md:w-2/3"
+              className="border border-indigo-400 dark:border-fuchsia-400 bg-transparent p-3 rounded-xl text-slate-900 dark:text-white font-semibold w-full md:w-2/3"
             />
 
             <button
               type="submit"
-              className="col-span-1 md:col-span-2 lg:col-span-3 bg-gradient-to-r from-teal-400 to-blue-500 text-white py-2 rounded-full font-semibold shadow-md hover:from-teal-500 hover:to-blue-600 transition drop-shadow"
+              className="col-span-1 md:col-span-2 lg:col-span-3 bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white py-3 rounded-full font-bold shadow-lg hover:from-indigo-700 hover:to-fuchsia-700 transition text-lg drop-shadow-lg font-[Inter]"
             >
               {editingId ? "Actualizar" : "Guardar"}
             </button>
@@ -232,7 +232,7 @@ const MatchPage = () => {
       )}
 
       {/* 📌 Lista de partidos */}
-      <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6 text-white drop-shadow">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-6 bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg font-[Inter]">
         📅 Lista de Partidos
       </h2>
       {groupedMatches.map((tournament) => (
@@ -241,9 +241,9 @@ const MatchPage = () => {
             <img
               src={tournament.logo || "/default-logo.png"}
               alt={tournament.name}
-              className="w-24 h-24 rounded-full object-cover border-4 border-teal-400 mb-2 drop-shadow-lg"
+              className="w-24 h-24 rounded-full object-cover border-4 border-indigo-400 dark:border-fuchsia-400 mb-2 drop-shadow-lg"
             />
-            <h3 className="text-2xl font-bold text-teal-300 drop-shadow">{tournament.name}</h3>
+            <h3 className="text-2xl font-bold bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent drop-shadow-lg font-[Inter]">{tournament.name}</h3>
           </div>
 
           {tournament.matches.length === 0 ? (
@@ -251,7 +251,7 @@ const MatchPage = () => {
           ) : (
             [...new Set(tournament.matches.map((m) => m.jornada))].map((jornada) => (
               <div key={jornada} className="mb-6">
-                <h4 className="text-lg font-bold uppercase text-center mb-3 text-white drop-shadow">
+                <h4 className="text-lg font-bold uppercase text-center mb-3 bg-gradient-to-tr from-indigo-600 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent drop-shadow font-[Inter]">
                   FECHA {jornada}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -260,9 +260,9 @@ const MatchPage = () => {
                     .map((match) => (
                       <div
                         key={match._id}
-                        className="bg-gradient-to-br from-violet-800 via-violet-900 to-blue-900 rounded-xl shadow-2xl p-2 flex flex-col items-center text-center border border-teal-400 hover:scale-105 transition-transform duration-200"
+                        className="rounded-3xl shadow-2xl border border-white/20 bg-white/60 dark:bg-white/10 backdrop-blur-xl p-2 flex flex-col items-center text-center hover:scale-105 transition-transform duration-200 font-[Inter]"
                       >
-                        <p className="text-xs text-teal-200 mb-2">
+                        <p className="text-xs text-indigo-400 dark:text-fuchsia-400 mb-2 font-semibold">
                           {new Date(match.date).toLocaleDateString()} — Árbitro: {match.referee}
                         </p>
                         <div className="flex items-center justify-center gap-3">
@@ -270,20 +270,20 @@ const MatchPage = () => {
                             <img
                               src={match.homeTeam?.logo || "/default-logo.png"}
                               alt={match.homeTeam?.name}
-                              className="w-10 h-10 rounded-full border-2 border-teal-300 mb-1 drop-shadow"
+                              className="w-10 h-10 rounded-full border-2 border-indigo-400 dark:border-fuchsia-400 mb-1 drop-shadow"
                             />
-                            <p className="text-sm text-white drop-shadow">{match.homeTeam?.name}</p>
+                            <p className="text-sm text-slate-900 dark:text-white drop-shadow font-[Inter]">{match.homeTeam?.name}</p>
                           </div>
-                          <span className="font-bold text-base text-white drop-shadow">
+                          <span className="font-bold text-base text-slate-900 dark:text-white drop-shadow font-[Inter]">
                             {match.homeGoals} - {match.awayGoals}
                           </span>
                           <div className="flex flex-col items-center">
                             <img
                               src={match.awayTeam?.logo || "/default-logo.png"}
                               alt={match.awayTeam?.name}
-                              className="w-10 h-10 rounded-full border-2 border-teal-300 mb-1 drop-shadow"
+                              className="w-10 h-10 rounded-full border-2 border-indigo-400 dark:border-fuchsia-400 mb-1 drop-shadow"
                             />
-                            <p className="text-sm text-white drop-shadow">{match.awayTeam?.name}</p>
+                            <p className="text-sm text-slate-900 dark:text-white drop-shadow font-[Inter]">{match.awayTeam?.name}</p>
                           </div>
                         </div>
 
@@ -292,13 +292,13 @@ const MatchPage = () => {
                           <div className="flex gap-2 mt-2">
                             <button
                               onClick={() => handleEdit(match)}
-                              className="bg-yellow-400 hover:bg-yellow-500 text-black px-2 py-1 rounded text-xs drop-shadow"
+                              className="bg-yellow-400 hover:bg-yellow-500 text-black px-2 py-1 rounded text-xs drop-shadow font-[Inter]"
                             >
                               Editar
                             </button>
                             <button
                               onClick={() => handleDelete(match._id)}
-                              className="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs drop-shadow"
+                              className="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded text-xs drop-shadow font-[Inter]"
                             >
                               Eliminar
                             </button>
